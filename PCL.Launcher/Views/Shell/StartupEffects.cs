@@ -5,13 +5,17 @@ using Avalonia.Media;
 using PCL.Core.App;
 using PCL.Core.App.Configuration;
 using PCL.Core.App.Localization;
+using PCL.Core.App.Media;
 using PCL.Core.Logging;
 using PCL.Core.Platform;
 using PCL.Core.UI.Background;
 using PCL.Core.UI.Dialogs;
+using PCL.Core.UI.Game;
 using PCL.Core.Utils.OS;
+using PCL.Navigation;
 using PCL.UI;
 using PCL.UI.Controls;
+using PlainToolkit.ObjectiveC.Runtime;
 
 namespace PCL.Views.Shell;
 
@@ -34,6 +38,8 @@ public sealed class StartupEffects(
         try
         {
             UiLogBridge.Install();
+            GameWatcherUiService.ShutdownButtonRefreshRequested +=
+                extraButtons.RefreshShutdownButton;
             GameFolders.ApplySelectedFolder(States.Game.SelectedFolder);
             LauncherCommon.ModeDebug = Config.Debug.Enabled;
             PrepareWindowAnimation();
@@ -55,6 +61,12 @@ public sealed class StartupEffects(
 
     private void ApplyWindowOpacity()
     {
+        if (OperatingSystem.IsMacOS() && window.TryGetPlatformHandle()?.Handle is { } handle && handle != 0)
+        {
+            window.Opacity = 1d;
+            new ObjCObject(handle).SendMessage(ObjCSel.FromString("setAlphaValue:"), WindowTargetOpacity);
+            return;
+        }
         window.Opacity = WindowTargetOpacity;
     }
 
@@ -65,14 +77,14 @@ public sealed class StartupEffects(
         var target = WindowTargetOpacity;
         if (window.Content is not Control root)
         {
-            window.Opacity = target;
+            ApplyWindowOpacity();
             return;
         }
 
         root.Opacity = 1d;
         if (!AnimationService.IsEnabled || PlatformStartup.Shell.UsesNativeWindowAnimation)
         {
-            window.Opacity = target;
+            ApplyWindowOpacity();
             return;
         }
 
@@ -233,8 +245,10 @@ public sealed class StartupEffects(
             var problems = issues.Select(issue => Lang.Text(
                 issue switch
                 {
-                    RuntimeEnvironmentIssue.OutdatedSystem =>
+                    RuntimeEnvironmentIssue.OutdatedSystem when OperatingSystem.IsWindows() =>
                         "Application.EnvironmentWarning.WindowsVersion",
+                    RuntimeEnvironmentIssue.OutdatedSystem when OperatingSystem.IsMacOS() =>
+                        "Application.EnvironmentWarning.MacOsVersion",
                     RuntimeEnvironmentIssue.System32Bit =>
                         "Application.EnvironmentWarning.System32Bit",
                     RuntimeEnvironmentIssue.TempFolder =>

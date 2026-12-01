@@ -1,4 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
+using PCL.Core.App.Media;
+using PCL.Core.Minecraft.IdentityModel.OAuth;
 using PCL.Core.Platform;
 using PCL.UI;
 using PCL.UI.Bridges;
@@ -23,7 +25,6 @@ public static class UiServiceRegistration
         typeof(IDownloadUserInteraction),
         typeof(IUpdateUi),
         typeof(IAnnouncementActionHandler),
-        typeof(IWatcherUi),
         typeof(IMediaService),
         typeof(ICrashAnalysisService),
         typeof(ICompNavigationService),
@@ -32,6 +33,7 @@ public static class UiServiceRegistration
         typeof(IMemorySettings),
         typeof(ILaunchUi),
         typeof(IProfileUi),
+        typeof(IAuthorizationPrompt),
         typeof(ILogFilter),
         typeof(IModpackUi),
         typeof(IEventUi)
@@ -54,7 +56,6 @@ public static class UiServiceRegistration
         services.AddSingleton<IDownloadUserInteraction, DownloadInteractionBridge>();
         services.AddSingleton<IUpdateUi, UpdateUiBridge>();
         services.AddSingleton<IAnnouncementActionHandler, AnnouncementActionsBridge>();
-        services.AddSingleton<IWatcherUi, WatcherUiBridge>();
         services.AddSingleton<MediaServiceBridge>();
         services.AddSingleton<IMediaService>(provider =>
             provider.GetRequiredService<MediaServiceBridge>());
@@ -65,6 +66,7 @@ public static class UiServiceRegistration
         services.AddSingleton<IMemorySettings, MemorySettingsBridge>();
         services.AddSingleton<ILaunchUi, LaunchUiBridge>();
         services.AddSingleton<IProfileUi, ProfileUiBridge>();
+        services.AddSingleton<IAuthorizationPrompt, BrowserAuthorizationPromptBridge>();
         services.AddSingleton<ILogFilter, LogFilterBridge>();
         services.AddSingleton<IModpackUi, ModpackUiBridge>();
         services.AddSingleton<IEventUi, EventUiBridge>();

@@ -6,6 +6,7 @@ using PCL.Core.App.Localization;
 using PCL.Core.Platform;
 using PCL.Core.UI;
 using PCL.Core.UI.Dialogs;
+using PCL.Core.UI.Game.Log;
 using PCL.Core.UI.Hints;
 using PCL.Navigation;
 using PCL.UI;
@@ -52,12 +53,11 @@ public partial class PageSetupLauncherMisc : MyPageRight, ISetupResetPage
         var supportsProtocol = ApplicationRuntime.Current.Platform.Capabilities
             .SupportsDisplayProtocolSelection;
         ComboDebugLinuxProtocol.IsEnabled = supportsProtocol;
-        ComboDebugLinuxProtocol.SetLocalizedValue(
-            ToolTip.TipProperty,
-            supportsProtocol
-                ? "Setup.Misc.Debug.LinuxProtocol.ToolTip"
-                : "Setup.Misc.Debug.LinuxProtocol.OnlyLinux");
-        ToolTip.SetShowOnDisabled(ComboDebugLinuxProtocol, true);
+        Control protocolTipHost =
+            supportsProtocol ? ComboDebugLinuxProtocol : PanDebugLinuxProtocol;
+        protocolTipHost.SetLocalizedValue(ToolTip.TipProperty, supportsProtocol
+            ? "Setup.Misc.Debug.LinuxProtocol.ToolTip"
+            : "Setup.Misc.Debug.LinuxProtocol.OnlyLinux");
         ComboDebugLinuxProtocol.SelectionChanged += (_, _) =>
         {
             if (_reloading) return;
@@ -102,6 +102,7 @@ public partial class PageSetupLauncherMisc : MyPageRight, ISetupResetPage
         BtnSystemSettingExp.Click += (_, _) => ExportSettings();
         BtnSystemSettingImp.Click += async (_, _) => await ImportSettingsAsync();
         BtnSystemStopUsingPclCe.Click += async (_, _) => await StopUsingPclCeAsync();
+        BtnSystemResetHints.Click += async (_, _) => await ResetHintsAsync();
 
         Loaded += (_, _) =>
         {
@@ -132,6 +133,32 @@ public partial class PageSetupLauncherMisc : MyPageRight, ISetupResetPage
         }
 
         Reload();
+    }
+
+    private static async Task ResetHintsAsync()
+    {
+        try
+        {
+            var result = await DialogService.Instance.ShowAsync(
+                new TextDialogRequest
+                {
+                    Title = Lang.Text("Setup.Misc.System.ResetHints.Title"),
+                    Content = Lang.Text("Setup.Misc.System.ResetHints.Message"),
+                    Buttons = DialogButtons.Create(
+                        "Setup.Misc.System.ResetHints.Confirm",
+                        "Common.Action.Cancel"),
+                    IsWarn = true
+                });
+            if (!result.IsConfirmed) return;
+
+            States.Hint.Reset();
+            UiInteraction.Restart();
+        }
+        catch (Exception ex)
+        {
+            var message = Lang.Text("Setup.Error.OperationFailed");
+            LauncherCommon.Log(ex, message, LauncherLogLevel.Msgbox, userSummary: message);
+        }
     }
 
     public override void OnNavigatedTo(PageParameter? parameter)
@@ -303,14 +330,10 @@ public partial class PageSetupLauncherMisc : MyPageRight, ISetupResetPage
 
     private static object FormatMaxLogHint(object value)
     {
-        var tick = Convert.ToInt32(value);
-        return tick switch
-        {
-            <= 5 => tick * 10 + 50,
-            <= 13 => tick * 50 - 150,
-            <= 28 => tick * 100 - 800,
-            _ => Lang.Text("Setup.Misc.System.MaxLogLines.Unlimited")
-        };
+        var max = GameLogLimits.GetMaxLineCount(Convert.ToInt32(value));
+        return max == ulong.MaxValue
+            ? Lang.Text("Setup.Misc.System.MaxLogLines.Unlimited")
+            : max.ToString();
     }
 
     private static object FormatAnimationSpeedHint(object value)
@@ -385,6 +408,7 @@ public partial class PageSetupLauncherMisc : MyPageRight, ISetupResetPage
                 Paths.OldSharedData,
                 Paths.SharedData,
                 Paths.SharedLocalData,
+                Paths.State,
                 Paths.Temp
             }
             .Where(folder => !string.IsNullOrWhiteSpace(folder))

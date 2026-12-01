@@ -24,7 +24,8 @@
     <sys:String x:Key="Application.EnvironmentWarning.System32Bit">- The current system is 32-bit. PCL CE and newer versions of Minecraft no longer support it. It is strongly recommended to reinstall a 64-bit system before playing.</sys:String>
     <sys:String x:Key="Application.EnvironmentWarning.TempFolder">- PCL CE is running from a temporary folder. Please extract PCL CE from the compressed file before using it, otherwise game saves or settings may be lost.</sys:String>
     <sys:String x:Key="Application.EnvironmentWarning.Title">Environment warning</sys:String>
-    <sys:String x:Key="Application.EnvironmentWarning.WindowsVersion">- The Windows version does not meet the recommended requirement. Windows 10 1809 or later is recommended. Consider upgrading Windows.</sys:String>
+    <sys:String x:Key="Application.EnvironmentWarning.WindowsVersion">- The Windows version does not meet the recommended requirement. Windows 10 21H2 or later is recommended. Consider upgrading Windows.</sys:String>
+    <sys:String x:Key="Application.EnvironmentWarning.MacOsVersion">- The macOS version does not meet the recommended requirement. macOS 15 Sequoia or later is recommended. Consider upgrading macOS.</sys:String>
     <sys:String x:Key="Application.InitializationError.Path">PCL CE path: {0}</sys:String>
     <sys:String x:Key="Application.InitializationError.PathUnavailable">Unable to obtain</sys:String>
     <sys:String x:Key="Application.InitializationError.Title">PCL CE initialization error</sys:String>
@@ -1564,6 +1565,13 @@
     <sys:String x:Key="Launch.Account.Auth.OAuth.CallbackHandleFailed">Failed to handle the callback</sys:String>
     <sys:String x:Key="Launch.Account.Auth.OAuth.CallbackParseFailed">Failed to parse callback parameters</sys:String>
     <sys:String x:Key="Launch.Account.Auth.OAuth.CallbackReadFailed">Failed to read callback content</sys:String>
+    <sys:String x:Key="Launch.Account.Auth.OAuth.Page.CloseBlocked">Your browser doesn't allow this page to close itself. Please close the tab manually.</sys:String>
+    <sys:String x:Key="Launch.Account.Auth.OAuth.Page.ErrorTitle">An error occurred</sys:String>
+    <sys:String x:Key="Launch.Account.Auth.OAuth.Page.Failed">Authorization failed. Please return to the launcher and try again.</sys:String>
+    <sys:String x:Key="Launch.Account.Auth.OAuth.Page.StatusFetchFailed">Could not retrieve the authorization result (HTTP {0}).</sys:String>
+    <sys:String x:Key="Launch.Account.Auth.OAuth.Page.Success">Authorization complete. You can now safely close this browser window.</sys:String>
+    <sys:String x:Key="Launch.Account.Auth.OAuth.Page.Title">Authorization response received</sys:String>
+    <sys:String x:Key="Launch.Account.Auth.OAuth.Page.Welcome">Welcome back, {0}!</sys:String>
     <sys:String x:Key="Launch.Account.Auth.OAuth.ProfileFetchFailed">Failed to fetch user information. Please try signing in again.</sys:String>
     <sys:String x:Key="Launch.Account.Auth.OAuthLogin">Start OAuth login</sys:String>
     <sys:String x:Key="Launch.Account.Auth.Password">Password</sys:String>
@@ -1576,6 +1584,8 @@
 
     <!-- Launch.Account.LoginDialog -->
 
+    <sys:String x:Key="Launch.Account.LoginDialog.BrowserCompleted">The authorization result has been sent to the launcher. You can close this page now.</sys:String>
+    <sys:String x:Key="Launch.Account.LoginDialog.BrowserInstructions">The Microsoft sign-in page has been opened in your browser. Please complete the login there.&#xA;&#xA;The launcher will continue automatically once you are done. If the page did not open or failed to load, click "Reopen webpage".</sys:String>
     <sys:String x:Key="Launch.Account.LoginDialog.CopyCode">Copy code</sys:String>
     <sys:String x:Key="Launch.Account.LoginDialog.Error.Init">Failed to initialize Microsoft login dialog</sys:String>
     <sys:String x:Key="Launch.Account.LoginDialog.Error.Load">Failed to load Microsoft login dialog</sys:String>
@@ -2872,10 +2882,10 @@
     <sys:String x:Key="Setup.Launch.Options.IpStack.JavaDefault">Java default</sys:String>
     <sys:String x:Key="Setup.Launch.Options.IpStack.Label">IP protocol preference</sys:String>
     <sys:String x:Key="Setup.Launch.Options.IpStack.ToolTip">Set the Minecraft IP protocol preference through JVM arguments.&#xA;In general, IPv4 preferred is recommended to ensure that the PCL CE lobby works properly.&#xA;If you need manual IPv6 networking, you can choose another option.&#xA;&#xA;IPv4 preferred: -Djava.net.preferIPv4Stack=true&#xA;Default: no extra arguments&#xA;IPv6 preferred: -Djava.net.preferIPv6Stack=true</sys:String>
+    <sys:String x:Key="Setup.Launch.Options.MsAuth.AuthorizationCode">Authorization Code Flow</sys:String>
     <sys:String x:Key="Setup.Launch.Options.MsAuth.DeviceCode">Device Code Flow</sys:String>
     <sys:String x:Key="Setup.Launch.Options.MsAuth.Label">Microsoft login method</sys:String>
-    <sys:String x:Key="Setup.Launch.Options.MsAuth.ToolTip">The Web Account Manager has a simpler Microsoft login flow, while the Device Code Flow allows you to authenticate on any device with a web browser.&#xA;If you encounter issues with the Web Account Manager, try using the Device Code Flow.&#xA;If you are temporarily logging in on a public computer, Device Code Flow is recommended.&#xA;&#xA;Due to issues with some dependencies, this option is temporarily forced to Device Code Flow.</sys:String>
-    <sys:String x:Key="Setup.Launch.Options.MsAuth.WebManager">Web Account Manager (temporarily forced to Device Code Flow)</sys:String>
+    <sys:String x:Key="Setup.Launch.Options.MsAuth.ToolTip">The Authorization Code Flow opens the Microsoft sign-in page in your browser and returns to the launcher automatically after you sign in, which is simpler.&#xA;The Device Code Flow asks you to enter a code on a web page, but lets you authenticate on any device with a web browser.&#xA;If you encounter issues with the Authorization Code Flow, try using the Device Code Flow.&#xA;If you are temporarily logging in on a public computer, Device Code Flow is recommended.</sys:String>
     <sys:String x:Key="Setup.Launch.Options.Priority.AboveNormal">High (prioritizes game performance, but may cause other programs to lag)</sys:String>
     <sys:String x:Key="Setup.Launch.Options.Priority.BelowNormal">Low (prioritizes other programs, but may cause the game to lag; suitable for running in the background)</sys:String>
     <sys:String x:Key="Setup.Launch.Options.Priority.High">Very high (use with caution, may severely impact other programs)</sys:String>
@@ -3118,6 +3128,10 @@
     <sys:String x:Key="Setup.Misc.System.ImportSettings.SelectTitle">Select config file</sys:String>
     <sys:String x:Key="Setup.Misc.System.ImportSettings.Success.Message">Settings imported successfully! Please restart PCL CE to apply them...</sys:String>
     <sys:String x:Key="Setup.Misc.System.ImportSettings.Success.Restart">Restart</sys:String>
+    <sys:String x:Key="Setup.Misc.System.ResetHints">Reset hint states</sys:String>
+    <sys:String x:Key="Setup.Misc.System.ResetHints.Title">Confirm reset</sys:String>
+    <sys:String x:Key="Setup.Misc.System.ResetHints.Message">Reset all hint states? PCL will restart and this cannot be undone.</sys:String>
+    <sys:String x:Key="Setup.Misc.System.ResetHints.Confirm">Confirm and restart</sys:String>
     <sys:String x:Key="Setup.Misc.System.MaxLogLines">Real-time log lines</sys:String>
     <sys:String x:Key="Setup.Misc.System.MaxLogLines.ToolTip">Maximum number of lines displayed in the real-time log feature. Old logs are automatically deleted when exceeded.</sys:String>
     <sys:String x:Key="Setup.Misc.System.MaxLogLines.Unlimited">Unlimited</sys:String>
@@ -3216,6 +3230,7 @@
     <sys:String x:Key="Setup.Ui.FeatureHide.SubInstance">"Properties" subpages</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.SubSetup">"Settings" subpages</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.SubTools">"Tools" subpages</sys:String>
+    <sys:String x:Key="Setup.Ui.FeatureHide.SubDownload">"Download" subpages</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.TemporaryHint">Press F12 to disable feature hiding settings temporarily. Do not forget it or you will not be able to change the settings back...</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Title">Feature hiding</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.TitleTemporarilyDisabled">Feature hiding (disabled temporarily, press F12 to re-enable)</sys:String>
@@ -3233,6 +3248,7 @@
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.GameManage">Management</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.InstanceSelect">Selection</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.InstanceSelect.ToolTip">Hide the selection and properties buttons below the Launch button.</sys:String>
+    <sys:String x:Key="Setup.Ui.FeatureHide.Item.Installation">Installers</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Java">Java</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Language">Language</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Launch">Launch</sys:String>
@@ -3337,6 +3353,13 @@
     <sys:String x:Key="Setup.Ui.Theme.Color.CatBlue">LTCat Blue</sys:String>
     <sys:String x:Key="Setup.Ui.Theme.Color.CrashBlue">Crash Blue</sys:String>
     <sys:String x:Key="Setup.Ui.Theme.Color.Hmcl">HMCL</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Color.Custom">Custom</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Custom.Hue">Hue</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Custom.Sv">Saturation &amp; value</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Custom.Saturation">Saturation</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Custom.Lightness">Lightness</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Custom.HueDelta">Hue gradient</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Custom.TitleBarGradient">Title bar gradient</sys:String>
     <sys:String x:Key="Setup.Ui.Theme.Color.SkyBlue">Sky Blue</sys:String>
     <sys:String x:Key="Setup.Ui.Theme.Dark">Dark</sys:String>
     <sys:String x:Key="Setup.Ui.Theme.DarkColor">Dark theme color</sys:String>
@@ -3344,7 +3367,15 @@
     <sys:String x:Key="Setup.Ui.Theme.FollowSystem">Follow system</sys:String>
     <sys:String x:Key="Setup.Ui.Theme.Light">Light</sys:String>
     <sys:String x:Key="Setup.Ui.Theme.LightColor">Light theme color</sys:String>
-    <sys:String x:Key="Setup.Ui.Theme.Title">Theme</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Title">Theme &amp; colors</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Appearance.Title">Appearance</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Theme">Theme</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Theme.ToolTip">The launcher's theme color. Each appearance mode can have its own theme.</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Mode.Light">Light mode</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Mode.Dark">Dark mode</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Palette">Theme palette</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Custom.Title">Custom colors</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Custom.InvalidColor">Invalid color format</sys:String>
 
     <!-- Setup.Update -->
 
@@ -3793,4 +3824,6 @@
     <sys:String x:Key="Setup.Ui.Background.ImageLoadFailed">Failed to load the image, trying to play the file as a video: {0}</sys:String>
     <sys:String x:Key="Setup.Ui.Background.PauseVideo">Pause video backgrounds while an instance is running</sys:String>
     <sys:String x:Key="Setup.Ui.Background.PauseVideo.ToolTip">If enabled, the background cannot be refreshed while the game is running</sys:String>
+    <sys:String x:Key="Setup.Ui.Background.HardwareAcceleration">Use hardware-accelerated decoding for video backgrounds</sys:String>
+    <sys:String x:Key="Setup.Ui.Background.HardwareAcceleration.ToolTip">Prefer FFmpeg hardware decoding to reduce CPU usage. Falls back to software decoding when unavailable. Hardware decoding may increase VRAM usage.</sys:String>
 </ResourceDictionary>

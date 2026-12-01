@@ -64,6 +64,7 @@ public partial class MyIconTextButton : Border
 
         Loaded += (_, _) => RefreshColor(false);
         ActualThemeVariantChanged += (_, _) => RefreshColor(false);
+        ThemeRefreshWatcher.Watch(this, () => RefreshColor(false));
         Unloaded += (_, _) =>
         {
             AnimationService.CancelAnimationByName(BackgroundKey);
@@ -263,7 +264,7 @@ public partial class MyIconTextButton : Border
             LogoHost.Width = 16d;
             LogoHost.Height = 16d;
             LogoHost.Margin = new Thickness(12d, 0d, 0d, 0d);
-            LabText.Margin = new Thickness(7d, 0d, 12d, 1d);
+            LabText.Margin = new Thickness(7d, 0d, 12d, 0d);
         }
         else
         {
@@ -271,7 +272,7 @@ public partial class MyIconTextButton : Border
             LogoHost.Width = 0d;
             LogoHost.Height = 16d;
             LogoHost.Margin = default;
-            LabText.Margin = new Thickness(12d, 0d, 12d, 1d);
+            LabText.Margin = new Thickness(12d, 0d, 12d, 0d);
         }
     }
 

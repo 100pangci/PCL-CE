@@ -1,4 +1,5 @@
 using PCL.Core.App.Configuration;
+using PCL.Core.UI.Theme;
 
 namespace PCL.Core.App;
 
@@ -276,24 +277,36 @@ public static partial class Config
             [ConfigItem<int>("UiLauncherTransparent", 600, ConfigSource.Local)] public partial int WindowOpacity { get; set; }
 
             /// <summary>
-            /// 自定义主题：色相 (H)。
+            /// 自定义主题：色相 (H)。旧版全局自定义参数，仅在新配置缺失时作为回退。
             /// </summary>
             [ConfigItem<int>("UiLauncherHue", 180, ConfigSource.Local)] public partial int WindowHue { get; set; }
 
             /// <summary>
-            /// 自定义主题：饱和度 (S)。
+            /// 自定义主题：饱和度 (S)。旧版全局自定义参数，仅在新配置缺失时作为回退。
             /// </summary>
             [ConfigItem<int>("UiLauncherSat", 80, ConfigSource.Local)] public partial int WindowSat { get; set; }
 
             /// <summary>
-            /// 自定义主题：明度 (L)。
+            /// 自定义主题：明度 (L)。旧版全局自定义参数，仅在新配置缺失时作为回退。
             /// </summary>
             [ConfigItem<int>("UiLauncherLight", 20, ConfigSource.Local)] public partial int WindowLight { get; set; }
 
             /// <summary>
-            /// 自定义主题：色相渐变。
+            /// 自定义主题：顶栏渐变幅度。旧版全局自定义参数，仅在新配置缺失时作为回退。
             /// </summary>
             [ConfigItem<int>("UiLauncherDelta", 90, ConfigSource.Local)] public partial int WindowDelta { get; set; }
+
+            /// <summary>
+            /// 浅色模式的自定义主题颜色。
+            /// </summary>
+            [AnyConfigItem<ThemeCustomColor>("UiLightThemeCustom", ConfigSource.Local)]
+            public partial ThemeCustomColor LightCustom { get; set; }
+
+            /// <summary>
+            /// 深色模式的自定义主题颜色。
+            /// </summary>
+            [AnyConfigItem<ThemeCustomColor>("UiDarkThemeCustom", ConfigSource.Local)]
+            public partial ThemeCustomColor DarkCustom { get; set; }
 
             /// <summary>
             /// 传说中的主题选择，但是没卵用。
@@ -337,11 +350,17 @@ public static partial class Config
             [ConfigItem<bool>("UiAutoPauseVideo", true, ConfigSource.Local)] public partial bool AutoPauseVideo { get; set; }
 
             /// <summary>
+            /// 视频背景是否优先使用 FFmpeg 硬件解码；不可用时自动回退软件解码。
+            /// </summary>
+            [ConfigItem<bool>("UiBackgroundHardwareAcceleration", true, ConfigSource.Local)]
+            public partial bool VideoHardwareAcceleration { get; set; }
+
+            /// <summary>
             /// FFmpeg 可执行文件路径；留空时自动检测。
             /// </summary>
             [ConfigItem<string>("UiBackgroundFfmpegPath", "", ConfigSource.Local)] public partial string FfmpegPath { get; set; }
         }
-        
+
         /// <summary>
         /// 高级材质。
         /// </summary>
@@ -425,6 +444,9 @@ public static partial class Config
             [ConfigItem<bool>("UiHiddenPageDownload", false, ConfigSource.Local)] public partial bool PageDownload { get; set; }
             [ConfigItem<bool>("UiHiddenPageSetup", false, ConfigSource.Local)] public partial bool PageSetup { get; set; }
             [ConfigItem<bool>("UiHiddenPageTools", false, ConfigSource.Local)] public partial bool PageTools { get; set; }
+
+            // 子页面 下载
+            [ConfigItem<bool>("UiHiddenDownloadInstall", false, ConfigSource.Local)] public partial bool DownloadInstall { get; set; }
 
             // 子页面 设置
             [ConfigItem<bool>("UiHiddenSetupLaunch", false, ConfigSource.Local)] public partial bool SetupLaunch { get; set; }
@@ -594,7 +616,7 @@ public static partial class Config
         /// <summary>
         /// 正版登录方式。
         /// </summary>
-        [ConfigItem<int>("LoginMsAuthType", 1)] public partial int LoginMsAuthType { get; set; }
+        [ConfigItem<MicrosoftLoginMethod>("LoginMsAuthType", MicrosoftLoginMethod.DeviceCode)] public partial MicrosoftLoginMethod MsLoginMethod { get; set; }
     }
 
     /// <summary>
