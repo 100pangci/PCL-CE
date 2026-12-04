@@ -261,26 +261,10 @@
     <sys:String x:Key="Crash.Report.Environment.ProfileSection">- 档案信息 -</sys:String>
     <sys:String x:Key="Crash.Report.Environment.SelectedJava">选定的 Java 虚拟机：{0}</sys:String>
 
-    <!-- Crash.Report.JarInJarMod -->
+    <!-- Crash.Report.ModList -->
 
-    <sys:String x:Key="Crash.Report.JarInJarMod.ConflictDiscouraged">不建议共存</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.ConflictIncompatible">不兼容</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.ConflictNone">未发现冲突。</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.ConflictSection">=== 冲突关系（不兼容 / 不建议共存）===</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.DuplicateDescription">以下模组可能与内嵌副本冲突并导致崩溃：</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.DuplicateEntry">{0} [{1}] &lt;-&gt; 内嵌于 {2}（{3}）</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.DuplicateHeuristic">（按模组 ID 匹配，可能包含误报）</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.DuplicateNone">无</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.DuplicateSection">=== 潜在重复模组===</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.JarInJarNone">未发现 Jar-in-Jar 信息</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.JarInJarSection">=== Jar-in-Jar 信息（仅启用模组）===</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.ModListDirectory">目录：{0}</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.ModListSection">=== 模组列表 ===</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.WarningDisabled">前置被禁用 [{0}]</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.WarningMismatch">前置版本不符 [{0}]</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.WarningMissing">缺少前置 [{0}]</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.WarningNone">未发现依赖问题。</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.WarningSection">=== 依赖警告（缺失前置 / 版本不符）===</sys:String>
+    <sys:String x:Key="Crash.Report.ModList.Section">=== 模组列表 ===</sys:String>
+    <sys:String x:Key="Crash.Report.ModList.Directory">目录：{0}</sys:String>
 
     <!-- Crash.Suggestion -->
 
@@ -880,7 +864,6 @@
     <sys:String x:Key="Instance.Export.StartExport">开始导出</sys:String>
     <sys:String x:Key="Instance.Export.Task.CopyContent">复制导出内容</sys:String>
     <sys:String x:Key="Instance.Export.Task.CreateArchive">生成压缩包</sys:String>
-    <sys:String x:Key="Instance.Export.Task.DownloadPclRelease">下载 PCL CE 正式版</sys:String>
     <sys:String x:Key="Instance.Export.Task.FetchFileInfo">联网获取文件信息</sys:String>
     <sys:String x:Key="Instance.Export.ZipFilter">压缩文件(*.zip)|*.zip</sys:String>
 
@@ -893,7 +876,7 @@
     <sys:String x:Key="Instance.Export.Advanced.ExportConfig">保存配置</sys:String>
     <sys:String x:Key="Instance.Export.Advanced.ImportConfig">读取配置</sys:String>
     <sys:String x:Key="Instance.Export.Advanced.Modrinth">Modrinth 上传模式</sys:String>
-    <sys:String x:Key="Instance.Export.Advanced.Modrinth.ToolTip">如果你想要打包上传到 Modrinth，勾选此项会生成完全符合 Modrinth 要求的整合包文件。&#xA;由于 Modrinth 要求，只能从 CurseForge 下载的资源将无法联网下载，会被直接放入整合包中。&#xA;此外，勾选后也不能在整合包中包含 PCL CE 启动器文件。</sys:String>
+    <sys:String x:Key="Instance.Export.Advanced.Modrinth.ToolTip">如果你想要打包上传到 Modrinth，勾选此项会生成完全符合 Modrinth 要求的整合包文件。&#xA;由于 Modrinth 要求，只能从 CurseForge 下载的资源将无法联网下载，会被直接放入整合包中。</sys:String>
     <sys:String x:Key="Instance.Export.Advanced.Title">高级选项</sys:String>
 
     <!-- Instance.Export.Config -->
@@ -912,15 +895,13 @@
     <sys:String x:Key="Instance.Export.Config.Comment.ExcludedFiles">排除的文件</sys:String>
     <sys:String x:Key="Instance.Export.Config.Comment.ExtraFiles">如果想将额外的文件自动放到压缩包根目录中，可以将它们的路径写在下方。</sys:String>
     <sys:String x:Key="Instance.Export.Config.Comment.ExtraFiles2">必须是完整路径。每行中，若以 \ 结尾则代表是文件夹，不以 \ 结尾则代表是文件。</sys:String>
-    <sys:String x:Key="Instance.Export.Config.Comment.IncludeLauncher">是否打包正式版 PCL CE，以便没有启动器的玩家安装整合包。</sys:String>
-    <sys:String x:Key="Instance.Export.Config.Comment.IncludeLauncherCustom">是否打包 PCL CE 个性化内容，例如功能隐藏设置、主页、背景音乐和图片等。</sys:String>
     <sys:String x:Key="Instance.Export.Config.Comment.ModifyRules">修改下方的规则以控制需要导出的内容。</sys:String>
     <sys:String x:Key="Instance.Export.Config.Comment.Modrinth">如果你想要打包上传到 Modrinth，启用此项会生成完全符合 Modrinth 要求的整合包文件。</sys:String>
     <sys:String x:Key="Instance.Export.Config.Comment.Modrinth2">由于 Modrinth 要求，只能从 CurseForge 下载的资源将无法联网下载，会被直接放入整合包中。</sys:String>
-    <sys:String x:Key="Instance.Export.Config.Comment.Modrinth3">此选项与 IncludeLauncher、IncludeLauncherCustom、DontCheckHostedAssets 冲突。</sys:String>
+    <sys:String x:Key="Instance.Export.Config.Comment.Modrinth3">此选项与 DontCheckHostedAssets 冲突。</sys:String>
     <sys:String x:Key="Instance.Export.Config.Comment.PackPath">导出的文件的存放位置。</sys:String>
     <sys:String x:Key="Instance.Export.Config.Comment.PackPath2">若设置了此项，在导出时会直接将文件放到此路径，不会弹窗要求选择。</sys:String>
-    <sys:String x:Key="Instance.Export.Config.Comment.PackPath3">若 IncludeLauncher 为 True，应以 .zip 结尾；若为 False，应以 .mrpack 结尾。</sys:String>
+    <sys:String x:Key="Instance.Export.Config.Comment.PackPath3">应以 .zip 或 .mrpack 结尾。</sys:String>
     <sys:String x:Key="Instance.Export.Config.Comment.ReverseMatch">以 ! 开头以反选。可以使用 *、?、[] 通配符。靠后的行覆盖靠前的。</sys:String>
 
     <!-- Instance.Export.Option -->
@@ -937,10 +918,6 @@
     <sys:String x:Key="Instance.Export.Option.ImportantData.Desc">脚本文件、内置资源包、数据包等</sys:String>
     <sys:String x:Key="Instance.Export.Option.Jei">JEI 个人信息</sys:String>
     <sys:String x:Key="Instance.Export.Option.Jei.Desc">物品收藏夹等</sys:String>
-    <sys:String x:Key="Instance.Export.Option.Launcher">PCL CE 启动器程序</sys:String>
-    <sys:String x:Key="Instance.Export.Option.Launcher.Desc">打包 PCL CE，以便没有启动器的玩家安装整合包</sys:String>
-    <sys:String x:Key="Instance.Export.Option.LauncherCustom">PCL CE 个性化内容</sys:String>
-    <sys:String x:Key="Instance.Export.Option.LauncherCustom.Desc">功能隐藏设置、主页、背景音乐和图片等</sys:String>
     <sys:String x:Key="Instance.Export.Option.Maps">已绘制的地图</sys:String>
     <sys:String x:Key="Instance.Export.Option.Maps.Desc">地图类模组为现有的存档、服务器记录的地图、路标点等</sys:String>
     <sys:String x:Key="Instance.Export.Option.Mod">模组</sys:String>
@@ -1560,7 +1537,6 @@
     <sys:String x:Key="Launch.Account.Auth.InvalidServer">输入的验证服务器地址无效</sys:String>
     <sys:String x:Key="Launch.Account.Auth.Login">登录</sys:String>
     <sys:String x:Key="Launch.Account.Auth.LoginFailed">第三方登录尝试失败</sys:String>
-    <sys:String x:Key="Launch.Account.Auth.LoginFailed.WithDetail">第三方登录尝试失败。&#xA;&#xA;原始错误信息：&#xA;{0}</sys:String>
     <sys:String x:Key="Launch.Account.Auth.Logout">退出登录</sys:String>
     <sys:String x:Key="Launch.Account.Auth.OAuth.CallbackHandleFailed">处理回调出错</sys:String>
     <sys:String x:Key="Launch.Account.Auth.OAuth.CallbackParseFailed">回调参数解析出错</sys:String>
@@ -1603,7 +1579,6 @@
     <sys:String x:Key="Launch.Account.Microsoft.Error.Unknown">未知错误！</sys:String>
     <sys:String x:Key="Launch.Account.Microsoft.LoginFailed.Message">正版登录验证失败，请考虑在 [设置 → 其他] 中关闭 [在正版登录时验证 SSL 证书]，然后再试。&#xA;&#xA;原始错误信息：</sys:String>
     <sys:String x:Key="Launch.Account.Microsoft.LoginFailed.Title">正版登录尝试失败</sys:String>
-    <sys:String x:Key="Launch.Account.Microsoft.LoginFailed.WithDetail">正版登录验证失败。&#xA;&#xA;原始错误信息：&#xA;{0}</sys:String>
     <sys:String x:Key="Launch.Account.Microsoft.Purchase">»  购买正版</sys:String>
     <sys:String x:Key="Launch.Account.Microsoft.Start">开始正版验证</sys:String>
     <sys:String x:Key="Launch.Account.Microsoft.Website">»  前往官网</sys:String>
@@ -1789,6 +1764,7 @@
     <sys:String x:Key="Launch.Skin.Cape.Name.MoonlightTrail">Moonlight Trail 披风</sys:String>
     <sys:String x:Key="Launch.Skin.Cape.Name.Pan">薄煎饼披风</sys:String>
     <sys:String x:Key="Launch.Skin.Cape.Name.PurpleHeart">紫色心形披风</sys:String>
+    <sys:String x:Key="Launch.Skin.Cape.Name.SnowGolem">雪傀儡披风</sys:String>
     <sys:String x:Key="Launch.Skin.Cape.Name.Translator">Crowdin 翻译者披风</sys:String>
     <sys:String x:Key="Launch.Skin.Cape.Name.TranslatorChinese">Crowdin 中文翻译者披风</sys:String>
     <sys:String x:Key="Launch.Skin.Cape.Name.Twisted">扭曲披风</sys:String>
@@ -2058,10 +2034,6 @@
 
     <!-- Minecraft.Download.Modpack -->
 
-    <sys:String x:Key="Minecraft.Download.Modpack.BundledLauncher.DoNotUse">不换用</sys:String>
-    <sys:String x:Key="Minecraft.Download.Modpack.BundledLauncher.Message">整合包里似乎自带了启动器，是否换用它继续安装？&#xD;&#xA;即将打开：{0}</sys:String>
-    <sys:String x:Key="Minecraft.Download.Modpack.BundledLauncher.Title">换用整合包启动器？</sys:String>
-    <sys:String x:Key="Minecraft.Download.Modpack.BundledLauncher.UseBundled">换用</sys:String>
     <sys:String x:Key="Minecraft.Download.Modpack.EncryptedArchiveUnsupported">PCL CE 无法处理加密的压缩包，请在解压后重新压缩为不加密的 zip 格式再试</sys:String>
     <sys:String x:Key="Minecraft.Download.Modpack.Error.OperationFailed">整合包操作失败。请查看错误详情。</sys:String>
     <sys:String x:Key="Minecraft.Download.Modpack.FileDialog.Filter">整合包文件(*.rar;*.zip;*.mrpack)|*.rar;*.zip;*.mrpack</sys:String>
@@ -2260,7 +2232,6 @@
     <sys:String x:Key="Minecraft.Launch.Error.PrioritySet">设置进程优先级失败</sys:String>
     <sys:String x:Key="Minecraft.Launch.Error.Proxy">添加代理信息到游戏失败，放弃加入</sys:String>
     <sys:String x:Key="Minecraft.Launch.Error.RefreshInfo">刷新启动信息失败</sys:String>
-    <sys:String x:Key="Minecraft.Launch.Error.SpecialMessage.WithDetail">启动失败。&#xA;&#xA;错误信息：&#xA;{0}</sys:String>
     <sys:String x:Key="Minecraft.Launch.Error.UpdateOptionsFailed">更新 options.txt 失败。请查看错误详情。</sys:String>
     <sys:String x:Key="Minecraft.Launch.Error.UpdateProfilesFailed">更新 launcher_profiles.json 失败。请查看错误详情。</sys:String>
     <sys:String x:Key="Minecraft.Launch.Error.WatcherOperationFailed">Minecraft 运行监控失败。请查看错误详情。</sys:String>
@@ -2473,7 +2444,6 @@
     <sys:String x:Key="Select.Instance.Empty.Message">未找到任何游戏实例，请先下载一个游戏实例。&#xA;若有已存在的实例，请在左边的列表中选择添加文件夹，选择 .minecraft 文件夹将其导入。</sys:String>
     <sys:String x:Key="Select.Instance.Empty.Title">无可用实例</sys:String>
     <sys:String x:Key="Select.Instance.EmptySearch.Title">无匹配的游戏实例</sys:String>
-    <sys:String x:Key="Select.Instance.Error.Classify">分类实例列表失败</sys:String>
     <sys:String x:Key="Select.Instance.Error.Delete">删除实例 {0} 失败</sys:String>
     <sys:String x:Key="Select.Instance.Error.IconLoad">加载实例图标失败</sys:String>
     <sys:String x:Key="Select.Instance.Error.ListLoad">加载 .minecraft 实例列表失败</sys:String>
@@ -2511,6 +2481,28 @@
     <sys:String x:Key="Select.Instance.Card.NeoForge">NeoForge 实例</sys:String>
     <sys:String x:Key="Select.Instance.Card.Quilt">Quilt 实例</sys:String>
     <sys:String x:Key="Select.Instance.Card.Regular">常规实例</sys:String>
+
+    <!-- Select.Instance.Category -->
+
+    <sys:String x:Key="Select.Instance.Category.Created">已创建分类 {0}。可在实例设置的“概览”页中，通过“分类”选项把实例放进来。</sys:String>
+    <sys:String x:Key="Select.Instance.Category.Delete">删除</sys:String>
+    <sys:String x:Key="Select.Instance.Category.Delete.Confirm">确定要删除分类 {0} 吗？其中的 {1} 个实例会回到自动分类，实例文件不受影响。</sys:String>
+    <sys:String x:Key="Select.Instance.Category.Empty">这个分类中还没有实例。可在实例设置的“概览”页中，通过“分类”选项把实例放进来。</sys:String>
+    <sys:String x:Key="Select.Instance.Category.EmptyShownOrHidden">显示或隐藏空分类</sys:String>
+    <sys:String x:Key="Select.Instance.Category.Error.Operation">修改实例分类失败</sys:String>
+    <sys:String x:Key="Select.Instance.Category.Manage">管理分类</sys:String>
+    <sys:String x:Key="Select.Instance.Category.NameHint">输入分类名称</sys:String>
+    <sys:String x:Key="Select.Instance.Category.NameTaken">已存在同名的分类</sys:String>
+    <sys:String x:Key="Select.Instance.Category.New">新建分类</sys:String>
+    <sys:String x:Key="Select.Instance.Category.Rename">重命名</sys:String>
+
+    <!-- Select.Instance.Sort -->
+
+    <sys:String x:Key="Select.Instance.Sort.AscendingOrDescending">升序或降序</sys:String>
+    <sys:String x:Key="Select.Instance.Sort.CategoryName">分类名称</sys:String>
+    <sys:String x:Key="Select.Instance.Sort.Default">默认顺序</sys:String>
+    <sys:String x:Key="Select.Instance.Sort.InstanceCount">实例数量</sys:String>
+    <sys:String x:Key="Select.Instance.Sort.ToolTip">排序方式</sys:String>
 
     <!-- Select.Instance.Description -->
 

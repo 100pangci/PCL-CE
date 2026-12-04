@@ -63,7 +63,7 @@ public static partial class GameLaunch
             Lang.Text("Common.Hint.DoNotShowAgain"));
         States.Hint.NonAsciiGamePath = userChoice switch
         {
-            2 => throw new Exception("$$"),
+            2 => throw new CancelledException(),
             3 => true,
             _ => States.Hint.NonAsciiGamePath
         };
@@ -372,7 +372,7 @@ public static partial class GameLaunch
         }
         catch (Exception ex)
         {
-            if (!ex.Message.StartsWithF("$$"))
+            if (!_IsSilentException(ex))
                 LauncherUi.Interaction?.ShowHint(
                     Lang.Text("Minecraft.Launch.Precheck.Failed.WithDetail", ex.Message),
                     NotificationType.Error);
@@ -532,28 +532,8 @@ public static partial class GameLaunch
 
     private static void _LogLaunchFailure(Exception ex)
     {
-        var currentEx = ex;
-        while (currentEx is not null)
-        {
-            if (currentEx.Message.StartsWithF("$"))
-            {
-                if (currentEx.Message != "$$")
-                    LaunchUi.ShowMessageBox(
-                        Lang.Text(
-                            "Minecraft.Launch.Error.SpecialMessage.WithDetail",
-                            currentEx.Message.TrimStart('$')
-                        ),
-                        currentLaunchOptions?.SaveBatch is null
-                            ? Lang.Text("Launch.Error.Title")
-                            : Lang.Text("Launch.Error.ExportScriptTitle"));
-                return;
-            }
-
-            if (currentEx.InnerException is null)
-                break;
-
-            currentEx = currentEx.InnerException;
-        }
+        if (_IsSilentException(ex))
+            return;
 
         McLaunchLog($"错误：{ex}");
         LauncherCommon.Log(
@@ -568,5 +548,13 @@ public static partial class GameLaunch
             currentLaunchOptions?.SaveBatch is null
                 ? Lang.Text("Minecraft.Launch.Error.LaunchFailed")
                 : Lang.Text("Minecraft.Launch.Error.ExportScriptFailed"));
+    }
+
+    private static bool _IsSilentException(Exception exception)
+    {
+        for (Exception? current = exception; current is not null; current = current.InnerException)
+            if (current is CancelledException or UserAlreadyNotifiedException)
+                return true;
+        return false;
     }
 }

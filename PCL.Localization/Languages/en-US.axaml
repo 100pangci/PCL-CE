@@ -261,26 +261,10 @@
     <sys:String x:Key="Crash.Report.Environment.ProfileSection">- Profile information -</sys:String>
     <sys:String x:Key="Crash.Report.Environment.SelectedJava">Selected Java VM: {0}</sys:String>
 
-    <!-- Crash.Report.JarInJarMod -->
+    <!-- Crash.Report.ModList -->
 
-    <sys:String x:Key="Crash.Report.JarInJarMod.ConflictDiscouraged">Discouraged</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.ConflictIncompatible">Incompatible</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.ConflictNone">No conflicts found.</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.ConflictSection">=== Conflicts (incompatible / discouraged) ===</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.DuplicateDescription">These mods may conflict with their bundled copies and cause crashes:</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.DuplicateEntry">{0} [{1}] &lt;-&gt; bundled in {2} ({3})</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.DuplicateHeuristic">(Matched by mod ID and may include false positives.)</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.DuplicateNone">None</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.DuplicateSection">=== Potentially duplicated mods (installed standalone and bundled via Jar-in-Jar) ===</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.JarInJarNone">No Jar-in-Jar information found</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.JarInJarSection">=== Jar-in-Jar information (enabled mods only) ===</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.ModListDirectory">Directory: {0}</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.ModListSection">=== Mod list ===</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.WarningDisabled">disabled prerequisite(s) [{0}]</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.WarningMismatch">version-incompatible prerequisite(s) [{0}]</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.WarningMissing">missing prerequisite(s) [{0}]</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.WarningNone">No dependency issues found.</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.WarningSection">=== Dependency warnings (missing / version mismatch) ===</sys:String>
+    <sys:String x:Key="Crash.Report.ModList.Section">=== Mod list ===</sys:String>
+    <sys:String x:Key="Crash.Report.ModList.Directory">Directory: {0}</sys:String>
 
     <!-- Crash.Suggestion -->
 
@@ -880,7 +864,6 @@
     <sys:String x:Key="Instance.Export.StartExport">Export</sys:String>
     <sys:String x:Key="Instance.Export.Task.CopyContent">Copy export contents</sys:String>
     <sys:String x:Key="Instance.Export.Task.CreateArchive">Create archive</sys:String>
-    <sys:String x:Key="Instance.Export.Task.DownloadPclRelease">Download PCL CE release</sys:String>
     <sys:String x:Key="Instance.Export.Task.FetchFileInfo">Get file information</sys:String>
     <sys:String x:Key="Instance.Export.ZipFilter">ZIP file (*.zip)|*.zip</sys:String>
 
@@ -893,7 +876,7 @@
     <sys:String x:Key="Instance.Export.Advanced.ExportConfig">Export config</sys:String>
     <sys:String x:Key="Instance.Export.Advanced.ImportConfig">Import config</sys:String>
     <sys:String x:Key="Instance.Export.Advanced.Modrinth">Modrinth upload mode</sys:String>
-    <sys:String x:Key="Instance.Export.Advanced.Modrinth.ToolTip">Enable this if you plan to upload to Modrinth to generate fully Modrinth-compliant modpack files.&#xA;Due to Modrinth requirements, resources only available from CurseForge cannot be downloaded online and will be bundled directly.&#xA;Additionally, the PCL CE launcher files cannot be included in the modpack when this is enabled.</sys:String>
+    <sys:String x:Key="Instance.Export.Advanced.Modrinth.ToolTip">Enable this if you plan to upload to Modrinth to generate fully Modrinth-compliant modpack files.&#xA;Due to Modrinth requirements, resources only available from CurseForge cannot be downloaded online and will be bundled directly.</sys:String>
     <sys:String x:Key="Instance.Export.Advanced.Title">Advanced options</sys:String>
 
     <!-- Instance.Export.Config -->
@@ -912,15 +895,13 @@
     <sys:String x:Key="Instance.Export.Config.Comment.ExcludedFiles">Excluded files</sys:String>
     <sys:String x:Key="Instance.Export.Config.Comment.ExtraFiles">If you want to automatically place additional files in the root of the archive, write their paths below.</sys:String>
     <sys:String x:Key="Instance.Export.Config.Comment.ExtraFiles2">Must be absolute paths. In each line, ending with \\ indicates a folder; not ending with \\ indicates a file.</sys:String>
-    <sys:String x:Key="Instance.Export.Config.Comment.IncludeLauncher">Whether to bundle the stable version of PCL CE so players without a launcher can install the modpack.</sys:String>
-    <sys:String x:Key="Instance.Export.Config.Comment.IncludeLauncherCustom">Whether to bundle PCL CE custom content, such as feature toggle settings, homepage, background music and images, etc.</sys:String>
     <sys:String x:Key="Instance.Export.Config.Comment.ModifyRules">Modify the rules below to control the content to be exported.</sys:String>
     <sys:String x:Key="Instance.Export.Config.Comment.Modrinth">If you plan to upload to Modrinth, enabling this will generate fully Modrinth-compliant modpack files.</sys:String>
     <sys:String x:Key="Instance.Export.Config.Comment.Modrinth2">Due to Modrinth requirements, resources only available from CurseForge cannot be downloaded online and will be bundled directly.</sys:String>
-    <sys:String x:Key="Instance.Export.Config.Comment.Modrinth3">This option conflicts with IncludeLauncher, IncludeLauncherCustom, and DontCheckHostedAssets.</sys:String>
+    <sys:String x:Key="Instance.Export.Config.Comment.Modrinth3">This option conflicts with DontCheckHostedAssets.</sys:String>
     <sys:String x:Key="Instance.Export.Config.Comment.PackPath">Storage location for the exported file.</sys:String>
     <sys:String x:Key="Instance.Export.Config.Comment.PackPath2">If set, the file will be placed directly at this path during export without prompting for a location.</sys:String>
-    <sys:String x:Key="Instance.Export.Config.Comment.PackPath3">If IncludeLauncher is True, it should end with .zip; if False, it should end with .mrpack.</sys:String>
+    <sys:String x:Key="Instance.Export.Config.Comment.PackPath3">The file name should end with .zip or .mrpack.</sys:String>
     <sys:String x:Key="Instance.Export.Config.Comment.ReverseMatch">Prefix with ! to invert. You can use *, ?, [] wildcards. Later lines override earlier ones.</sys:String>
 
     <!-- Instance.Export.Option -->
@@ -937,10 +918,6 @@
     <sys:String x:Key="Instance.Export.Option.ImportantData.Desc">Scripts, built-in resource packs, data packs, etc.</sys:String>
     <sys:String x:Key="Instance.Export.Option.Jei">JEI profile</sys:String>
     <sys:String x:Key="Instance.Export.Option.Jei.Desc">Item favorites, etc.</sys:String>
-    <sys:String x:Key="Instance.Export.Option.Launcher">PCL CE Launcher</sys:String>
-    <sys:String x:Key="Instance.Export.Option.Launcher.Desc">Bundle PCL CE for players without a launcher</sys:String>
-    <sys:String x:Key="Instance.Export.Option.LauncherCustom">PCL CE custom content</sys:String>
-    <sys:String x:Key="Instance.Export.Option.LauncherCustom.Desc">Feature toggle settings, homepage, background music and images, etc.</sys:String>
     <sys:String x:Key="Instance.Export.Option.Maps">Saved maps</sys:String>
     <sys:String x:Key="Instance.Export.Option.Maps.Desc">Maps, waypoints, etc. saved by map mods</sys:String>
     <sys:String x:Key="Instance.Export.Option.Mod">Mod</sys:String>
@@ -1560,7 +1537,6 @@
     <sys:String x:Key="Launch.Account.Auth.InvalidServer">The authentication server address is invalid.</sys:String>
     <sys:String x:Key="Launch.Account.Auth.Login">Log in</sys:String>
     <sys:String x:Key="Launch.Account.Auth.LoginFailed">Third-party login failed.</sys:String>
-    <sys:String x:Key="Launch.Account.Auth.LoginFailed.WithDetail">Third-party login failed.&#xA;&#xA;Original error:&#xA;{0}</sys:String>
     <sys:String x:Key="Launch.Account.Auth.Logout">Log out</sys:String>
     <sys:String x:Key="Launch.Account.Auth.OAuth.CallbackHandleFailed">Failed to handle the callback</sys:String>
     <sys:String x:Key="Launch.Account.Auth.OAuth.CallbackParseFailed">Failed to parse callback parameters</sys:String>
@@ -1603,7 +1579,6 @@
     <sys:String x:Key="Launch.Account.Microsoft.Error.Unknown">Unknown error!</sys:String>
     <sys:String x:Key="Launch.Account.Microsoft.LoginFailed.Message">Microsoft login authentication failed.&#xA;Please consider disabling the "Verify SSL certificates for Microsoft login" option in "Settings → Miscellaneous" and try again.&#xA;&#xA;Original error message:</sys:String>
     <sys:String x:Key="Launch.Account.Microsoft.LoginFailed.Title">Microsoft login authentication failed</sys:String>
-    <sys:String x:Key="Launch.Account.Microsoft.LoginFailed.WithDetail">Microsoft login failed.&#xA;&#xA;Original error:&#xA;{0}</sys:String>
     <sys:String x:Key="Launch.Account.Microsoft.Purchase">»  Purchase</sys:String>
     <sys:String x:Key="Launch.Account.Microsoft.Start">Log in</sys:String>
     <sys:String x:Key="Launch.Account.Microsoft.Website">»  Website</sys:String>
@@ -1789,6 +1764,7 @@
     <sys:String x:Key="Launch.Skin.Cape.Name.MoonlightTrail">Moonlight Trail</sys:String>
     <sys:String x:Key="Launch.Skin.Cape.Name.Pan">Pan</sys:String>
     <sys:String x:Key="Launch.Skin.Cape.Name.PurpleHeart">Purple Heart</sys:String>
+    <sys:String x:Key="Launch.Skin.Cape.Name.SnowGolem">Snow Golem</sys:String>
     <sys:String x:Key="Launch.Skin.Cape.Name.Translator">Translator</sys:String>
     <sys:String x:Key="Launch.Skin.Cape.Name.TranslatorChinese">Chinese Translator</sys:String>
     <sys:String x:Key="Launch.Skin.Cape.Name.Twisted">Twisted</sys:String>
@@ -2058,10 +2034,6 @@
 
     <!-- Minecraft.Download.Modpack -->
 
-    <sys:String x:Key="Minecraft.Download.Modpack.BundledLauncher.DoNotUse">Do not use</sys:String>
-    <sys:String x:Key="Minecraft.Download.Modpack.BundledLauncher.Message">The modpack appears to include its own launcher. Switch to using it to continue?&#xD;&#xA;Will open: {0}</sys:String>
-    <sys:String x:Key="Minecraft.Download.Modpack.BundledLauncher.Title">Switch to modpack launcher?</sys:String>
-    <sys:String x:Key="Minecraft.Download.Modpack.BundledLauncher.UseBundled">Use bundled</sys:String>
     <sys:String x:Key="Minecraft.Download.Modpack.EncryptedArchiveUnsupported">PCL CE cannot handle encrypted archives. Please extract and re-archive them in an unencrypted .zip format and try again.</sys:String>
     <sys:String x:Key="Minecraft.Download.Modpack.Error.OperationFailed">A modpack operation failed. See the details below.</sys:String>
     <sys:String x:Key="Minecraft.Download.Modpack.FileDialog.Filter">Modpack files(*.rar;*.zip;*.mrpack)|*.rar;*.zip;*.mrpack</sys:String>
@@ -2260,7 +2232,6 @@
     <sys:String x:Key="Minecraft.Launch.Error.PrioritySet">Failed to set process priority</sys:String>
     <sys:String x:Key="Minecraft.Launch.Error.Proxy">Failed to add proxy info, giving up</sys:String>
     <sys:String x:Key="Minecraft.Launch.Error.RefreshInfo">Failed to refresh launch info</sys:String>
-    <sys:String x:Key="Minecraft.Launch.Error.SpecialMessage.WithDetail">Launch failed.&#xA;&#xA;Error message:&#xA;{0}</sys:String>
     <sys:String x:Key="Minecraft.Launch.Error.UpdateOptionsFailed">Failed to update options.txt. See the details below.</sys:String>
     <sys:String x:Key="Minecraft.Launch.Error.UpdateProfilesFailed">Failed to update launcher_profiles.json. See the details below.</sys:String>
     <sys:String x:Key="Minecraft.Launch.Error.WatcherOperationFailed">Minecraft runtime monitoring failed. See the details below.</sys:String>
@@ -2473,7 +2444,6 @@
     <sys:String x:Key="Select.Instance.Empty.Message">No instances found. Please download an instance in any game version first.&#xA;If there is an existing instance, click "Add an existing folder" on the list on the left, and select the ".minecraft" folder to import it.</sys:String>
     <sys:String x:Key="Select.Instance.Empty.Title">No instances available</sys:String>
     <sys:String x:Key="Select.Instance.EmptySearch.Title">No matching instances</sys:String>
-    <sys:String x:Key="Select.Instance.Error.Classify">Failed while converting the instance list to display.</sys:String>
     <sys:String x:Key="Select.Instance.Error.Delete">Failed to delete the instance {0}.</sys:String>
     <sys:String x:Key="Select.Instance.Error.IconLoad">Failed to load instance icon.</sys:String>
     <sys:String x:Key="Select.Instance.Error.ListLoad">Failed to load .minecraft instance list.</sys:String>
@@ -2511,6 +2481,28 @@
     <sys:String x:Key="Select.Instance.Card.NeoForge">NeoForge</sys:String>
     <sys:String x:Key="Select.Instance.Card.Quilt">Quilt</sys:String>
     <sys:String x:Key="Select.Instance.Card.Regular">Regular</sys:String>
+
+    <!-- Select.Instance.Category -->
+
+    <sys:String x:Key="Select.Instance.Category.Created">Created category {0}. To add instances, open an instance's Properties → Overview and choose it under "Category".</sys:String>
+    <sys:String x:Key="Select.Instance.Category.Delete">Delete</sys:String>
+    <sys:String x:Key="Select.Instance.Category.Delete.Confirm">Delete the category {0}? Its {1} instance(s) will return to automatic grouping. Instance files are not affected.</sys:String>
+    <sys:String x:Key="Select.Instance.Category.Empty">No instances in this category yet. To add one, open its Properties → Overview and pick this category under "Category".</sys:String>
+    <sys:String x:Key="Select.Instance.Category.EmptyShownOrHidden">Show / hide empty categories</sys:String>
+    <sys:String x:Key="Select.Instance.Category.Error.Operation">Failed to change instance categories</sys:String>
+    <sys:String x:Key="Select.Instance.Category.Manage">Manage category</sys:String>
+    <sys:String x:Key="Select.Instance.Category.NameHint">Enter a category name</sys:String>
+    <sys:String x:Key="Select.Instance.Category.NameTaken">A category with this name already exists</sys:String>
+    <sys:String x:Key="Select.Instance.Category.New">New category</sys:String>
+    <sys:String x:Key="Select.Instance.Category.Rename">Rename</sys:String>
+
+    <!-- Select.Instance.Sort -->
+
+    <sys:String x:Key="Select.Instance.Sort.AscendingOrDescending">Ascending / descending</sys:String>
+    <sys:String x:Key="Select.Instance.Sort.CategoryName">Category name</sys:String>
+    <sys:String x:Key="Select.Instance.Sort.Default">Default order</sys:String>
+    <sys:String x:Key="Select.Instance.Sort.InstanceCount">Instance count</sys:String>
+    <sys:String x:Key="Select.Instance.Sort.ToolTip">Sort by</sys:String>
 
     <!-- Select.Instance.Description -->
 

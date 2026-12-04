@@ -228,17 +228,10 @@
     <sys:String x:Key="Crash.Report.Environment.ProfileSection">- 檔案資訊 -</sys:String>
     <sys:String x:Key="Crash.Report.Environment.SelectedJava">選定的 Java 虛擬機器：{0}</sys:String>
 
-    <!-- Crash.Report.JarInJarMod -->
+    <!-- Crash.Report.ModList -->
 
-    <sys:String x:Key="Crash.Report.JarInJarMod.ModListDirectory">目錄：{0}</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.DuplicateEntry">{0} [{1}] &lt;-&gt; 內嵌於 {2}（{3}）</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.DuplicateHeuristic">（按模組 ID 匹配，可能包含誤報）</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.DuplicateDescription">以下模組可能與內嵌副本衝突並導致崩潰：</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.DuplicateNone">無</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.DuplicateSection">=== 潛在重複模組===</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.JarInJarNone">未發現 Jar-in-Jar 資訊</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.JarInJarSection">=== Jar-in-Jar 資訊（僅啟用模組）===</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.ModListSection">=== 模組清單 ===</sys:String>
+    <sys:String x:Key="Crash.Report.ModList.Section">=== 模組清單 ===</sys:String>
+    <sys:String x:Key="Crash.Report.ModList.Directory">目錄：{0}</sys:String>
 
     <!-- Crash.Suggestion -->
 
@@ -841,7 +834,6 @@
     <sys:String x:Key="Instance.Export.StartExport">開始匯出</sys:String>
     <sys:String x:Key="Instance.Export.Task.CopyContent">複製匯出內容</sys:String>
     <sys:String x:Key="Instance.Export.Task.CreateArchive">建立壓縮檔</sys:String>
-    <sys:String x:Key="Instance.Export.Task.DownloadPclRelease">下載 PCL CE 正式版</sys:String>
     <sys:String x:Key="Instance.Export.Task.FetchFileInfo">連線取得檔案資訊</sys:String>
     <sys:String x:Key="Instance.Export.ZipFilter">壓縮檔案(*.zip)|*.zip</sys:String>
 
@@ -854,7 +846,7 @@
     <sys:String x:Key="Instance.Export.Advanced.ExportConfig">儲存設定檔</sys:String>
     <sys:String x:Key="Instance.Export.Advanced.ImportConfig">讀取設定檔</sys:String>
     <sys:String x:Key="Instance.Export.Advanced.Modrinth">Modrinth 上傳模式</sys:String>
-    <sys:String x:Key="Instance.Export.Advanced.Modrinth.ToolTip">如果你想要打包上傳到 Modrinth，勾選此項會生成完全符合 Modrinth 要求的模組包檔案。&#xA;由於 Modrinth 要求，只能從 CurseForge 下載的資源將無法連線下載，會被直接放入模組包中。&#xA;此外，勾選後也不能在模組包中包含 PCL CE 啟動器檔案。</sys:String>
+    <sys:String x:Key="Instance.Export.Advanced.Modrinth.ToolTip">如果你想要打包上傳到 Modrinth，勾選此項會生成完全符合 Modrinth 要求的模組包檔案。&#xA;由於 Modrinth 要求，只能從 CurseForge 下載的資源將無法連線下載，會被直接放入模組包中。</sys:String>
     <sys:String x:Key="Instance.Export.Advanced.Title">進階選項</sys:String>
 
     <!-- Instance.Export.Config -->
@@ -873,15 +865,13 @@
     <sys:String x:Key="Instance.Export.Config.Comment.ExcludedFiles">排除的檔案</sys:String>
     <sys:String x:Key="Instance.Export.Config.Comment.ExtraFiles">如果想將額外的檔案自動放到壓縮檔根目錄中，可以將它們的路徑寫在下方。</sys:String>
     <sys:String x:Key="Instance.Export.Config.Comment.ExtraFiles2">必須是完整路徑。每行中，若以 \ 結尾則代表是資料夾，不以 \ 結尾則代表是檔案。</sys:String>
-    <sys:String x:Key="Instance.Export.Config.Comment.IncludeLauncher">是否打包正式版 PCL CE，以便沒有啟動器的玩家安裝模組包。</sys:String>
-    <sys:String x:Key="Instance.Export.Config.Comment.IncludeLauncherCustom">是否打包 PCL CE 個性化內容，例如功能隱藏設定、首頁、背景音樂和圖片等。</sys:String>
     <sys:String x:Key="Instance.Export.Config.Comment.ModifyRules">修改下方的規則以控制需要匯出的內容。</sys:String>
     <sys:String x:Key="Instance.Export.Config.Comment.Modrinth">如果你想要打包上傳到 Modrinth，啟用此項會生成完全符合 Modrinth 要求的模組包檔案。</sys:String>
     <sys:String x:Key="Instance.Export.Config.Comment.Modrinth2">由於 Modrinth 要求，只能從 CurseForge 下載的資源將無法連線下載，會被直接放入模組包中。</sys:String>
-    <sys:String x:Key="Instance.Export.Config.Comment.Modrinth3">此選項與 IncludeLauncher、IncludeLauncherCustom、DontCheckHostedAssets 衝突。</sys:String>
+    <sys:String x:Key="Instance.Export.Config.Comment.Modrinth3">此選項與 DontCheckHostedAssets 衝突。</sys:String>
     <sys:String x:Key="Instance.Export.Config.Comment.PackPath">匯出的檔案的存放位置。</sys:String>
     <sys:String x:Key="Instance.Export.Config.Comment.PackPath2">若設定了此項，在匯出時會直接將檔案放到此路徑，不會對話方塊要求選擇。</sys:String>
-    <sys:String x:Key="Instance.Export.Config.Comment.PackPath3">若 IncludeLauncher 為 True，應以 .zip 結尾；若為 False，應以 .mrpack 結尾。</sys:String>
+    <sys:String x:Key="Instance.Export.Config.Comment.PackPath3">應以 .zip 或 .mrpack 結尾。</sys:String>
     <sys:String x:Key="Instance.Export.Config.Comment.ReverseMatch">以 ! 開頭以反向選取。可以使用 *、?、[] 萬用字元。靠後的行覆蓋靠前的。</sys:String>
 
     <!-- Instance.Export.Option -->
@@ -898,10 +888,6 @@
     <sys:String x:Key="Instance.Export.Option.ImportantData.Desc">指令碼檔案、內建資源包、資料包等</sys:String>
     <sys:String x:Key="Instance.Export.Option.Jei">JEI 個人資訊</sys:String>
     <sys:String x:Key="Instance.Export.Option.Jei.Desc">物品我的最愛等</sys:String>
-    <sys:String x:Key="Instance.Export.Option.Launcher">PCL CE 啟動器程式</sys:String>
-    <sys:String x:Key="Instance.Export.Option.Launcher.Desc">打包 PCL CE，以便沒有啟動器的玩家安裝模組包</sys:String>
-    <sys:String x:Key="Instance.Export.Option.LauncherCustom">PCL CE 個性化內容</sys:String>
-    <sys:String x:Key="Instance.Export.Option.LauncherCustom.Desc">功能隱藏設定、首頁、背景音樂和圖片等</sys:String>
     <sys:String x:Key="Instance.Export.Option.Maps">已繪製的地圖</sys:String>
     <sys:String x:Key="Instance.Export.Option.Maps.Desc">地圖類模組為現有的存檔、伺服器紀錄的地圖、路標點等</sys:String>
     <sys:String x:Key="Instance.Export.Option.Mod">模組</sys:String>
@@ -1516,7 +1502,6 @@
     <sys:String x:Key="Launch.Account.Auth.InvalidServer">輸入的驗證伺服器位址無效</sys:String>
     <sys:String x:Key="Launch.Account.Auth.Login">登入</sys:String>
     <sys:String x:Key="Launch.Account.Auth.LoginFailed">第三方登入嘗試失敗</sys:String>
-    <sys:String x:Key="Launch.Account.Auth.LoginFailed.WithDetail">第三方登入嘗試失敗。&#xA;&#xA;原始錯誤資訊：&#xA;{0}</sys:String>
     <sys:String x:Key="Launch.Account.Auth.Logout">退出登入</sys:String>
     <sys:String x:Key="Launch.Account.Auth.Password">密碼</sys:String>
     <sys:String x:Key="Launch.Account.Auth.Preset.LittleSkin">預設 - LittleSkin</sys:String>
@@ -1555,7 +1540,6 @@
     <sys:String x:Key="Launch.Account.Microsoft.Error.Unknown">未知錯誤！</sys:String>
     <sys:String x:Key="Launch.Account.Microsoft.LoginFailed.Message">微軟登入驗證失敗，請考慮在 [設定 → 其他] 中關閉 [在微軟登入時驗證 SSL 證書]，然後再試。&#xA;&#xA;原始錯誤資訊：</sys:String>
     <sys:String x:Key="Launch.Account.Microsoft.LoginFailed.Title">微軟登入嘗試失敗</sys:String>
-    <sys:String x:Key="Launch.Account.Microsoft.LoginFailed.WithDetail">微軟登入驗證失敗。&#xA;&#xA;原始錯誤資訊：&#xA;{0}</sys:String>
     <sys:String x:Key="Launch.Account.Microsoft.Purchase">»   購買游戲</sys:String>
     <sys:String x:Key="Launch.Account.Microsoft.Start">開始微軟驗證</sys:String>
     <sys:String x:Key="Launch.Account.Microsoft.Website">»   前往官網</sys:String>
@@ -1739,6 +1723,7 @@
     <sys:String x:Key="Launch.Skin.Cape.Name.MoonlightTrail">Moonlight Trail 披風</sys:String>
     <sys:String x:Key="Launch.Skin.Cape.Name.Pan">薄煎餅披風</sys:String>
     <sys:String x:Key="Launch.Skin.Cape.Name.PurpleHeart">紫色愛心披風</sys:String>
+    <sys:String x:Key="Launch.Skin.Cape.Name.SnowGolem">雪傀儡披風</sys:String>
     <sys:String x:Key="Launch.Skin.Cape.Name.Translator">Crowdin 翻譯者披風</sys:String>
     <sys:String x:Key="Launch.Skin.Cape.Name.TranslatorChinese">Crowdin 中文翻譯者披風</sys:String>
     <sys:String x:Key="Launch.Skin.Cape.Name.Vanilla">原版披風</sys:String>
@@ -2003,10 +1988,6 @@
 
     <!-- Minecraft.Download.Modpack -->
 
-    <sys:String x:Key="Minecraft.Download.Modpack.BundledLauncher.DoNotUse">不換用</sys:String>
-    <sys:String x:Key="Minecraft.Download.Modpack.BundledLauncher.Message">模組包裡似乎內建了啟動器，是否換用它繼續安裝？&#xD;&#xA;即將開啟：{0}</sys:String>
-    <sys:String x:Key="Minecraft.Download.Modpack.BundledLauncher.Title">換用模組包啟動器？</sys:String>
-    <sys:String x:Key="Minecraft.Download.Modpack.BundledLauncher.UseBundled">換用</sys:String>
     <sys:String x:Key="Minecraft.Download.Modpack.EncryptedArchiveUnsupported">PCL CE 無法處理加密的壓縮檔，請在解壓縮後重新壓縮為不加密的 zip 格式再試</sys:String>
     <sys:String x:Key="Minecraft.Download.Modpack.Error.OperationFailed">模組包操作失敗。請檢視錯誤詳情。</sys:String>
     <sys:String x:Key="Minecraft.Download.Modpack.FileDialog.Filter">模組包檔案(*.rar;*.zip;*.mrpack)|*.rar;*.zip;*.mrpack</sys:String>
@@ -2205,7 +2186,6 @@
     <sys:String x:Key="Minecraft.Launch.Error.PrioritySet">設定程式優先順序失敗</sys:String>
     <sys:String x:Key="Minecraft.Launch.Error.Proxy">新增 Proxy 資訊到遊戲失敗，放棄加入</sys:String>
     <sys:String x:Key="Minecraft.Launch.Error.RefreshInfo">重新整理啟動資訊失敗</sys:String>
-    <sys:String x:Key="Minecraft.Launch.Error.SpecialMessage.WithDetail">啟動失敗。&#xA;&#xA;錯誤資訊：&#xA;{0}</sys:String>
     <sys:String x:Key="Minecraft.Launch.Error.UpdateOptionsFailed">更新 options.txt 失敗。請檢視錯誤詳情。</sys:String>
     <sys:String x:Key="Minecraft.Launch.Error.UpdateProfilesFailed">更新 launcher_profiles.json 失敗。請檢視錯誤詳情。</sys:String>
     <sys:String x:Key="Minecraft.Launch.Error.WatcherOperationFailed">Minecraft 執行監控失敗。請檢視錯誤詳情。</sys:String>
@@ -2418,7 +2398,6 @@
     <sys:String x:Key="Select.Instance.Empty.Message">未找到任何遊戲實例，請先下載一個遊戲實例。&#xA;若有已存在的實例，請在左邊的清單中選擇新增資料夾，選擇 .minecraft 資料夾將其匯入。</sys:String>
     <sys:String x:Key="Select.Instance.Empty.Title">無可用實例</sys:String>
     <sys:String x:Key="Select.Instance.EmptySearch.Title">無匹配的遊戲實例</sys:String>
-    <sys:String x:Key="Select.Instance.Error.Classify">分類實例清單失敗</sys:String>
     <sys:String x:Key="Select.Instance.Error.Delete">刪除實例 {0} 失敗</sys:String>
     <sys:String x:Key="Select.Instance.Error.IconLoad">載入實例圖示失敗</sys:String>
     <sys:String x:Key="Select.Instance.Error.ListLoad">載入 .minecraft 實例清單失敗</sys:String>
@@ -2456,6 +2435,28 @@
     <sys:String x:Key="Select.Instance.Card.NeoForge">NeoForge 實例</sys:String>
     <sys:String x:Key="Select.Instance.Card.Quilt">Quilt 實例</sys:String>
     <sys:String x:Key="Select.Instance.Card.Regular">一般實例</sys:String>
+
+    <!-- Select.Instance.Category -->
+
+    <sys:String x:Key="Select.Instance.Category.Created">已建立分類 {0}。可在實例設定的「概覽」頁中，透過「分類」選項把實例放進來。</sys:String>
+    <sys:String x:Key="Select.Instance.Category.Delete">刪除</sys:String>
+    <sys:String x:Key="Select.Instance.Category.Delete.Confirm">確定要刪除分類 {0} 嗎？其中的 {1} 個實例會回到自動分類，實例檔案不受影響。</sys:String>
+    <sys:String x:Key="Select.Instance.Category.Empty">這個分類中還沒有實例。可在實例設定的「概覽」頁中，透過「分類」選項把實例放進來。</sys:String>
+    <sys:String x:Key="Select.Instance.Category.EmptyShownOrHidden">顯示或隱藏空分類</sys:String>
+    <sys:String x:Key="Select.Instance.Category.Error.Operation">修改實例分類失敗</sys:String>
+    <sys:String x:Key="Select.Instance.Category.Manage">管理分類</sys:String>
+    <sys:String x:Key="Select.Instance.Category.NameHint">輸入分類名稱</sys:String>
+    <sys:String x:Key="Select.Instance.Category.NameTaken">已存在同名的分類</sys:String>
+    <sys:String x:Key="Select.Instance.Category.New">新增分類</sys:String>
+    <sys:String x:Key="Select.Instance.Category.Rename">重新命名</sys:String>
+
+    <!-- Select.Instance.Sort -->
+
+    <sys:String x:Key="Select.Instance.Sort.AscendingOrDescending">升冪或降冪</sys:String>
+    <sys:String x:Key="Select.Instance.Sort.CategoryName">分類名稱</sys:String>
+    <sys:String x:Key="Select.Instance.Sort.Default">預設順序</sys:String>
+    <sys:String x:Key="Select.Instance.Sort.InstanceCount">實例數量</sys:String>
+    <sys:String x:Key="Select.Instance.Sort.ToolTip">排序方式</sys:String>
 
     <!-- Select.Instance.Description -->
 
@@ -3780,23 +3781,14 @@
     <sys:String x:Key="Common.Validate.FileName.ReservedWord">文件名不可为 {0}！</sys:String>
     <sys:String x:Key="Common.Validate.FileName.SpecialFormat">文件名不能包含这一特殊格式！</sys:String>
     <sys:String x:Key="Common.Validate.FileName.StartsWithSpace">文件名不能以空格开头！</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.ConflictDiscouraged">不建议共存</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.ConflictIncompatible">不兼容</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.ConflictNone">未发现冲突。</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.ConflictSection">=== 冲突关系（不兼容 / 不建议共存）===</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.WarningDisabled">前置被禁用 [{0}]</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.WarningMismatch">前置版本不符 [{0}]</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.WarningMissing">缺少前置 [{0}]</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.WarningNone">未发现依赖问题。</sys:String>
-    <sys:String x:Key="Crash.Report.JarInJarMod.WarningSection">=== 依赖警告（缺失前置 / 版本不符）===</sys:String>
     <sys:String x:Key="Instance.Setup.Advanced.DisableModUpdate">禁止更新模组</sys:String>
     <sys:String x:Key="Launch.Account.Auth.OAuth.CallbackHandleFailed">处理回调出错</sys:String>
     <sys:String x:Key="Launch.Account.Auth.OAuth.CallbackParseFailed">回调参数解析出错</sys:String>
     <sys:String x:Key="Launch.Account.Auth.OAuth.CallbackReadFailed">读取回调内容出错</sys:String>
     <sys:String x:Key="Launch.Account.Auth.OAuth.ProfileFetchFailed">获取用户信息失败，请尝试重新登录</sys:String>
-    <sys:String x:Key="Launch.Skin.Cape.Name.Aurora">极光披风</sys:String>
-    <sys:String x:Key="Launch.Skin.Cape.Name.Hero">英雄披风</sys:String>
-    <sys:String x:Key="Launch.Skin.Cape.Name.Twisted">扭曲披风</sys:String>
+    <sys:String x:Key="Launch.Skin.Cape.Name.Aurora">極光披風</sys:String>
+    <sys:String x:Key="Launch.Skin.Cape.Name.Hero">英雄披風</sys:String>
+    <sys:String x:Key="Launch.Skin.Cape.Name.Twisted">扭曲披風</sys:String>
     <sys:String x:Key="Main.April.Hint1">放弃吧！只需要点一下右下角的小白旗……</sys:String>
     <sys:String x:Key="Main.April.Hint2">看到右下角的那面小白旗了吗？</sys:String>
     <sys:String x:Key="Main.April.Hint3">这里建议点一下右下角的小白旗投降呢.jpg</sys:String>
