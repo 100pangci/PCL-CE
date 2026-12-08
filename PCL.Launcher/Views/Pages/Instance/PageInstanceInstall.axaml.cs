@@ -863,10 +863,10 @@ public partial class PageInstanceInstall : MyPageRight, IRefreshable
         _installCombo = McInstallFlow.TryStart(
             request,
             true,
-            $"{instance.Name} {_vm.ActionText}",
+            () => $"{instance.Name} {Lang.Text(isReset ? "Common.Action.Reset" : "Common.Action.Modify")}",
             instance.PathInstance,
             "开始实例修改失败",
-            OnInstallStateChanged);
+            (loader, newState) => OnInstallStateChanged(loader, newState, isReset));
         if (_installCombo is null)
             return;
         _vm.IsInstalling = true;
@@ -899,7 +899,8 @@ public partial class PageInstanceInstall : MyPageRight, IRefreshable
 
     private void OnInstallStateChanged(
         Loading.LoaderBase loader,
-        LoadState newState)
+        LoadState newState,
+        bool isReset)
     {
         if (newState is LoadState.Waiting or LoadState.Loading)
             return;
@@ -913,7 +914,9 @@ public partial class PageInstanceInstall : MyPageRight, IRefreshable
         if (newState == LoadState.Finished)
         {
             HintService.Show(
-                Hints.Success($"{finishedName} {Lang.Text("Download.Install.Finished")}"));
+                Hints.Success(Lang.Text(
+                    "Common.Status.TaskSuccess",
+                    $"{finishedName} {Lang.Text(isReset ? "Common.Action.Reset" : "Common.Action.Modify")}")));
             InstanceList.mcInstanceListForceRefresh = true;
             McInstallFlow.ApplyFinished(finishedName);
             RefreshInstanceAfterInstall();
@@ -944,4 +947,5 @@ public partial class PageInstanceInstall : MyPageRight, IRefreshable
             LauncherCommon.Log(ex, "安装完成后刷新实例信息失败");
         }
     }
+
 }
